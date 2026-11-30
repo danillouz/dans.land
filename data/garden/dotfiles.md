@@ -655,6 +655,9 @@ up() {
   brew update && brew upgrade || failed+=(homebrew)
   brew cleanup || failed+=(cleanup)
 
+  echo "\nRust"
+  rustup update stable || failed+=(rustup)
+
   if (( ${#failed[@]} )); then
     echo "\n\033[31m✗ Failed: ${failed[*]}\033[0m"
   else
