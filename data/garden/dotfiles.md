@@ -4,7 +4,7 @@ aliases:
   - Mac OS
 description: My macOS (Apple Silicon) setup and application configuration.
 created: 2025-01-05
-updated: 2026-11-07
+updated: 2026-12-25
 status: evergreen
 ---
 
@@ -21,14 +21,13 @@ Install [Homebrew](https://brew.sh/) and these packages:
 - [Atuin](https://atuin.sh/)
 - [Delta](https://dandavison.github.io/delta/)
 - [fzf](https://github.com/junegunn/fzf)
-- [hunk](https://www.hunk.dev/)
 - [jq](https://jqlang.org/)
 - [Starship](https://starship.rs/)
 - [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
 
 ```sh
-brew install atuin fzf git-delta hunk jq starship zoxide zsh-autosuggestions
+brew install atuin fzf git-delta jq starship zoxide zsh-autosuggestions
 ```
 
 Install [Berkeley Mono (TX-02)](https://usgraphics.com/products/berkeley-mono).
@@ -156,140 +155,6 @@ gpgsign = true
 email = <ID>+<USERNAME>@users.noreply.github.com
 name = Daniël Illouz
 signingkey = ~/.ssh/id_ed25519_github_danillouz.pub
-```
-
-### Hunk
-
-```toml title="~/.config/hunk/config.toml"
-# See: https://www.hunk.dev/docs/configure/configuration/
-
-agent_notes = true
-copy_decorations = false
-cursor_line = "row"
-hunk_headers = true
-line_numbers = true
-menu_bar = true
-mode = "unified"
-
-# Foreground/background and ANSI accents match Ghostty's Monokai palette.
-# Additional UI surface colors are adapted for Hunk.
-# Transparent mode leaves neutral panels and context backgrounds unpainted;
-# diff fills and note surfaces keep their theme colors.
-theme = "monokai-pro-light-sun"
-transparent_background = true
-wrap_lines = true
-
-[themes.monokai-pro-light-sun]
-accent = "#6851a2"
-accentMuted = "#a59c9c"
-addedBg = "#e4efe8"
-addedContentBg = "#edf5ef"
-addedSignColor = "#218871"
-background = "#f8efe7"
-badgeAdded = "#218871"
-badgeNeutral = "#6851a2"
-badgeRemoved = "#ce4770"
-base = "github-light-default"
-border = "#a59c9c"
-contextBg = "#f8efe7"
-contextContentBg = "#f8efe7"
-fileDeleted = "#ce4770"
-fileModified = "#d4572b"
-fileNew = "#218871"
-fileRenamed = "#6851a2"
-fileUntracked = "#b16803"
-label = "Monokai Pro Light Sun"
-lineNumberBg = "#f3e8df"
-lineNumberFg = "#72696d"
-movedAddedBg = "#d9ebe4"
-movedRemovedBg = "#f0d8e2"
-muted = "#72696d"
-noteBackground = "#f1eaf4"
-noteBorder = "#6851a2"
-noteTitleBackground = "#e9dfea"
-noteTitleText = "#2c232e"
-panel = "#f3e8df"
-panelAlt = "#ece1da"
-removedBg = "#f4e0e5"
-removedContentBg = "#faeeed"
-removedSignColor = "#ce4770"
-selectedHunk = "#e9dfea"
-text = "#2c232e"
-
-[themes.monokai-pro-light-sun.syntax_scopes]
-"comment" = "#a59c9c"
-"constant.language" = "#6851a2"
-"constant.numeric" = "#6851a2"
-"entity.name.function" = "#2473b6"
-"entity.name.tag" = "#ce4770"
-"entity.name.type" = "#d4572b"
-"entity.other.attribute-name" = "#ce4770"
-"invalid" = "#ce4770"
-"keyword" = "#ce4770"
-"markup.heading" = "#6851a2"
-"punctuation.definition.comment" = "#a59c9c"
-"punctuation.definition.string" = "#218871"
-"storage" = "#ce4770"
-"string" = "#218871"
-"support.function" = "#2473b6"
-"support.type" = "#d4572b"
-"variable.parameter" = "#b16803"
-
-[themes.monokai-pro-ristretto]
-accent = "#a8a9eb"
-accentMuted = "#72696a"
-addedBg = "#30422e"
-addedContentBg = "#35472f"
-addedSignColor = "#adda78"
-background = "#2c2525"
-badgeAdded = "#adda78"
-badgeNeutral = "#a8a9eb"
-badgeRemoved = "#fd6883"
-base = "github-dark-default"
-border = "#72696a"
-contextBg = "#2c2525"
-contextContentBg = "#2c2525"
-fileDeleted = "#fd6883"
-fileModified = "#f38d70"
-fileNew = "#adda78"
-fileRenamed = "#a8a9eb"
-fileUntracked = "#f9cc6c"
-label = "Monokai Pro Ristretto"
-lineNumberBg = "#342c2c"
-lineNumberFg = "#c3b7b8"
-movedAddedBg = "#354b3a"
-movedRemovedBg = "#58323f"
-muted = "#c3b7b8"
-noteBackground = "#39323d"
-noteBorder = "#a8a9eb"
-noteTitleBackground = "#45404f"
-noteTitleText = "#fff1f3"
-panel = "#342c2c"
-panelAlt = "#3c3334"
-removedBg = "#4c3038"
-removedContentBg = "#4b3038"
-removedSignColor = "#fd6883"
-selectedHunk = "#45404f"
-text = "#fff1f3"
-
-[themes.monokai-pro-ristretto.syntax_scopes]
-"comment" = "#a59c9c"
-"constant.language" = "#a8a9eb"
-"constant.numeric" = "#a8a9eb"
-"entity.name.function" = "#85dacc"
-"entity.name.tag" = "#fd6883"
-"entity.name.type" = "#f38d70"
-"entity.other.attribute-name" = "#fd6883"
-"invalid" = "#fd6883"
-"keyword" = "#fd6883"
-"markup.heading" = "#a8a9eb"
-"punctuation.definition.comment" = "#a59c9c"
-"punctuation.definition.string" = "#adda78"
-"storage" = "#fd6883"
-"string" = "#adda78"
-"support.function" = "#85dacc"
-"support.type" = "#f38d70"
-"variable.parameter" = "#f9cc6c"
 ```
 
 ### Starship
@@ -508,13 +373,6 @@ alias gsh='git show'
 alias gl='git log --stat --graph --pretty=format:"%C(green)%d%Creset %C(yellow)%h%Creset %C(magenta)(%cr)%Creset %C(blue)<%cn>%Creset %s"'
 alias gl1='git log --pretty=format:"%C(green)%d%Creset %C(yellow)%h%Creset %C(magenta)(%cd)%Creset %C(blue)<%cn>%Creset %s"'
 
-# Git: review (https://www.hunk.dev)
-# $THEME is set in ~/.zshrc
-alias hd='hunk diff --theme "$THEME"'
-alias hds='hunk diff --theme "$THEME" --staged'
-alias hdw='hunk diff --theme "$THEME" --watch' # live review, reloads as files change
-alias hsh='hunk show --theme "$THEME"'
-
 # Git: stage / unstage / discard
 alias ga='git add'
 alias gap='git add -p'
@@ -586,7 +444,6 @@ config() {
     "Git"$'\t'"~/.gitconfig"$'\t'"$HOME/.gitconfig"
 
     "Shell"$'\t'"~/.config/atuin/config.toml"$'\t'"$HOME/.config/atuin/config.toml"
-    "Shell"$'\t'"~/.config/hunk/config.toml"$'\t'"$HOME/.config/hunk/config.toml"
     "Shell"$'\t'"~/.config/starship.toml"$'\t'"$HOME/.config/starship.toml"
     "Shell"$'\t'"~/.config/zsh/aliases.zsh"$'\t'"$HOME/.config/zsh/aliases.zsh"
     "Shell"$'\t'"~/.config/zsh/functions.zsh"$'\t'"$HOME/.config/zsh/functions.zsh"
@@ -692,7 +549,6 @@ export VISUAL=$EDITOR
 #
 # Each value must match a:
 #   - [delta "<id>"] feature in ~/.gitconfig
-#   - [themes.<id>] theme in ~/.config/hunk/config.toml
 #
 # Known limitation: it won't refresh when macOS changes appearance in an existing shell.
 THEME_LIGHT=monokai-pro-light-sun
